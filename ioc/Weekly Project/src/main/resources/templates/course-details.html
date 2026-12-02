@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${course.title + ' | Learnly'}">Course | Learnly</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/shell :: header}"></div>
+<main class="page-wrap detail-page">
+    <a class="back-link" th:href="@{/courses}">← All courses</a>
+    <section class="detail-hero">
+        <div class="detail-copy"><div class="course-meta"><span th:text="${course.category}">Design</span><span th:text="${course.level}">Intermediate</span><span th:text="|${course.durationHours} hours|"></span></div>
+            <h1 th:text="${course.title}">Course title</h1><p class="detail-summary" th:text="${course.summary}">Course summary</p>
+            <p class="instructor-line"><span class="avatar avatar-large" th:text="${#strings.substring(course.instructor, 0, 1)}">M</span><span>Learn with <strong th:text="${course.instructor}">Instructor</strong></span></p>
+            <div class="detail-actions"><form th:if="${!enrolled}" th:action="@{/courses/{id}/enroll(id=${course.id})}" method="post"><button class="button button-dark" type="submit">Enroll for free <span aria-hidden="true">→</span></button></form><a th:if="${enrolled}" class="button button-dark" th:href="@{/courses/{id}/learn(id=${course.id})}">Continue course <span aria-hidden="true">→</span></a><span class="course-rating"><span aria-hidden="true">★</span> <span th:text="${course.rating}">4.9</span> <span class="muted"> · </span><span class="muted" th:text="|${course.lessons.size()} short lessons|"></span></span></div>
+        </div>
+        <div class="detail-art" th:classappend="| cover-${course.accent}|"><span class="cover-kicker">A LEARNLY CLASS</span><span class="detail-art-title" th:text="${course.title}">Course title</span><span class="cover-symbol" aria-hidden="true">✳</span></div>
+    </section>
+    <section class="detail-lower">
+        <div class="about-course"><p class="eyebrow">ABOUT THIS CLASS</p><h2>A useful idea,<br>a real next step.</h2><p th:text="${course.description}">Course description</p><div class="detail-facts"><div><strong th:text="${course.lessons.size()}">4</strong><span>short lessons</span></div><div><strong th:text="|${course.durationHours}h|"></strong><span>at your pace</span></div><div><strong th:text="${course.level}">Level</strong><span>experience</span></div></div></div>
+        <div class="lesson-list-block"><p class="eyebrow">WHAT YOU'LL LEARN</p><h2>Inside the course</h2><ol class="lesson-list"><li th:each="lesson, stat : ${course.lessons}"><span class="lesson-index" th:text="|${#numbers.formatInteger(stat.count, 2)}|"></span><span class="lesson-title" th:text="${lesson.title}">Lesson</span><span class="lesson-duration" th:text="|${lesson.durationMinutes} min|"></span></li></ol></div>
+    </section>
+    <footer class="site-footer"><a class="wordmark" th:href="@{/}"><span class="wordmark-mark">l</span>learnly</a><span>Make time for what moves you.</span><a th:href="@{/instructor}">Share what you know ↗</a></footer>
+</main>
+</body>
+</html>

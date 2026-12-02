@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your learning space | Learnly</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/shell :: header}"></div>
+<main class="page-wrap dashboard-page">
+    <section class="welcome-row">
+        <div>
+            <p class="eyebrow">SATURDAY, NOVEMBER 28 <span class="eyebrow-dot"></span> YOUR LEARNING SPACE</p>
+            <h1>A little progress<br><em>goes a long way.</em></h1>
+            <p class="intro-copy">Good to see you, Alex. Pick up where you left off or find something new to get curious about.</p>
+            <a class="button button-dark" th:href="@{/courses}">Explore the library <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+            <div class="sun-disc"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <span class="art-label">MAKE<br>ROOM TO<br>GROW</span><span class="art-spark">✳</span>
+        </div>
+    </section>
+
+    <section class="section-block continue-section" th:if="${currentEnrollment != null}">
+        <div class="section-heading">
+            <div><p class="eyebrow">YOUR NEXT CHAPTER</p><h2>Continue learning</h2></div>
+            <a class="text-link" th:href="@{/courses/{id}/learn(id=${currentEnrollment.course.id})}">Open classroom <span aria-hidden="true">→</span></a>
+        </div>
+        <article class="continue-card">
+            <div class="continue-art" th:classappend="| art-${currentEnrollment.course.accent}|">
+                <span class="art-index">FIELD NOTES / 01</span><span class="continue-art-title">THE<br>DESIGN<br>SYSTEM</span><span class="art-circle"></span>
+            </div>
+            <div class="continue-info">
+                <div class="course-meta"><span th:text="${currentEnrollment.course.category}">Design</span><span th:text="${currentEnrollment.course.level}">Intermediate</span></div>
+                <h3 th:text="${currentEnrollment.course.title}">Design systems that scale</h3>
+                <p class="muted">with <span th:text="${currentEnrollment.course.instructor}">Maya Chen</span></p>
+                <div class="progress-line"><span class="progress-label">YOUR PROGRESS <strong th:text="|${progress}%|">25%</strong></span><span class="progress-track"><span th:style="|width: ${progress}%|"></span></span></div>
+                <a class="button button-dark" th:href="@{/courses/{id}/learn(id=${currentEnrollment.course.id})}">Pick up where you left off <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="continue-number"><span th:text="|0${currentEnrollment.completedLessons.size()}|"></span><small>LESSONS<br>DONE</small></div>
+        </article>
+    </section>
+
+    <section class="section-block explore-section">
+        <div class="section-heading">
+            <div><p class="eyebrow">A GOOD PLACE TO BEGIN</p><h2>Ideas worth your time</h2></div>
+            <a class="text-link" th:href="@{/courses}">See all courses <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="course-grid">
+            <article class="course-card" th:each="course, stat : ${featuredCourses}">
+                <a class="course-cover" th:classappend="| cover-${course.accent}|" th:href="@{/courses/{id}(id=${course.id})}">
+                    <span class="cover-kicker" th:text="|LEARNLY / 0${stat.count}|">LEARNLY / 01</span>
+                    <span class="cover-title" th:text="${course.title}">Course title</span>
+                    <span class="cover-symbol" aria-hidden="true" th:text="${stat.count == 1 ? '◒' : (stat.count == 2 ? '⌘' : '✳')}">◒</span>
+                </a>
+                <div class="course-card-copy">
+                    <div class="course-meta"><span th:text="${course.category}">Design</span><span th:text="|${course.durationHours} hours|"></span></div>
+                    <h3><a th:href="@{/courses/{id}(id=${course.id})}" th:text="${course.title}">Course title</a></h3>
+                    <p class="muted" th:text="|with ${course.instructor}|">with instructor</p>
+                    <p class="course-rating"><span aria-hidden="true">★</span> <span th:text="${course.rating}">4.9</span> <span class="muted"> · </span><span class="muted" th:text="${course.level}">Level</span></p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="site-footer"><a class="wordmark" th:href="@{/}"><span class="wordmark-mark">l</span>learnly</a><span>Make time for what moves you.</span><a th:href="@{/instructor}">Share what you know ↗</a></footer>
+</main>
+</body>
+</html>

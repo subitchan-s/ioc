@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teach on Learnly</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/shell :: header}"></div>
+<main class="page-wrap instructor-page">
+    <section class="instructor-intro"><p class="eyebrow">PASS IT FORWARD</p><h1>Make what you know<br><em>go further.</em></h1><p class="intro-copy">Create a clear, practical class and share your craft with curious people everywhere.</p></section>
+    <section class="instructor-layout">
+        <form class="course-form" th:action="@{/instructor/courses}" method="post">
+            <div class="form-heading"><div><p class="eyebrow">NEW CLASS</p><h2>Course details</h2></div><span class="form-step">01 / 01</span></div>
+            <label>Course title<input name="title" type="text" maxlength="120" placeholder="e.g. Build a brand with purpose" required></label>
+            <div class="form-row"><label>Subject<select name="category" required><option value="Design">Design</option><option value="Technology">Technology</option><option value="Business">Business</option><option value="Creative">Creative</option><option value="Data">Data</option><option value="Wellbeing">Wellbeing</option></select></label><label>Experience level<select name="level" required><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>All levels</option></select></label></div>
+            <div class="form-row"><label>Instructor name<input name="instructor" type="text" maxlength="80" placeholder="Your name" required></label><label>Hours to complete<input name="durationHours" type="number" min="1" max="100" value="3" required></label></div>
+            <label>Short introduction<input name="summary" type="text" maxlength="180" placeholder="What will learners take away?" required></label>
+            <label>About this class<textarea name="description" rows="4" maxlength="1200" placeholder="Describe the ideas and skills learners will explore." required></textarea></label>
+            <label>Lesson titles <span class="field-hint">One title per line</span><textarea name="lessonTitles" rows="5" placeholder="Start with the big idea&#10;Make it practical&#10;Bring it all together"></textarea></label>
+            <button class="button button-dark" type="submit">Publish course <span aria-hidden="true">↗</span></button>
+        </form>
+        <aside class="instructor-aside"><div class="aside-quote"><span aria-hidden="true">“</span><p>The best class leaves someone with a new way to see the thing they already love.</p><small>THE LEARNLY APPROACH</small></div><div class="existing-courses"><p class="eyebrow">IN THE LIBRARY</p><h3 th:text="|${courses.size()} courses|"></h3><ul><li th:each="course : ${courses}"><span th:text="${course.title}">Course title</span><a th:href="@{/courses/{id}(id=${course.id})}" aria-label="View course">↗</a></li></ul></div></aside>
+    </section>
+    <footer class="site-footer"><a class="wordmark" th:href="@{/}"><span class="wordmark-mark">l</span>learnly</a><span>Make time for what moves you.</span><a th:href="@{/courses}">Explore classes ↗</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${'Classroom: ' + course.title + ' | Learnly'}">Classroom | Learnly</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="classroom-body">
+<div th:replace="~{fragments/shell :: header}"></div>
+<main class="page-wrap classroom-page">
+    <a class="back-link" th:href="@{/courses/{id}(id=${course.id})}">← Course overview</a>
+    <div class="classroom-heading"><div><p class="eyebrow">YOUR CLASSROOM <span class="eyebrow-dot"></span><span th:text="${course.category}">Design</span></p><h1 th:text="${course.title}">Course title</h1></div><div class="classroom-progress"><strong th:text="|${progress}%|"></strong><span>complete</span><span class="progress-track"><span th:style="|width: ${progress}%|"></span></span></div></div>
+    <p class="notice" th:if="${notice != null}" th:text="${notice}"></p>
+    <section class="lesson-workspace">
+        <div class="lesson-main">
+            <div class="lesson-visual" th:classappend="| cover-${course.accent}|"><span class="cover-kicker">A MOMENT TO LEARN</span><span class="lesson-visual-title" th:text="${activeLesson.title}">Lesson title</span><span class="lesson-visual-mark" aria-hidden="true">✳</span></div>
+            <p class="eyebrow lesson-label">LESSON <span th:text="${#numbers.formatInteger(activeLesson.position, 2)}">01</span> <span class="eyebrow-dot"></span><span th:text="|${activeLesson.durationMinutes} MIN|"></span></p>
+            <h2 th:text="${activeLesson.title}">Lesson title</h2>
+            <p class="lesson-content" th:text="${activeLesson.content}">Lesson content</p>
+            <p class="lesson-content">Take a moment to note one idea you want to carry into your next project. Learning sticks when you make it your own.</p>
+            <form th:if="${!completedLessonIds.contains(activeLesson.id)}" th:action="@{/courses/{courseId}/lessons/{lessonId}/complete(courseId=${course.id},lessonId=${activeLesson.id})}" method="post"><button class="button button-dark" type="submit">Mark lesson complete <span aria-hidden="true">✓</span></button></form>
+            <span class="complete-label" th:if="${completedLessonIds.contains(activeLesson.id)}">✓ Lesson complete</span>
+        </div>
+        <aside class="lesson-sidebar"><p class="eyebrow">COURSE CONTENT</p><p class="sidebar-course-title" th:text="${course.title}">Course title</p><p class="sidebar-progress-copy" th:text="|${completedCount} of ${course.lessons.size()} lessons complete|"></p><span class="progress-track"><span th:style="|width: ${progress}%|"></span></span>
+            <ol class="classroom-lesson-list"><li th:each="lesson, stat : ${course.lessons}" th:classappend="${completedLessonIds.contains(lesson.id)} ? ' is-complete' : (${lesson.id == activeLesson.id} ? ' is-current' : '')"><span class="lesson-check" th:text="${completedLessonIds.contains(lesson.id)} ? '✓' : ${#numbers.formatInteger(stat.count, 2)}">01</span><a class="classroom-lesson-link" th:href="@{/courses/{courseId}/learn(courseId=${course.id},lessonId=${lesson.id})}" th:text="${lesson.title}">Lesson title</a><span class="lesson-duration" th:text="|${lesson.durationMinutes}m|"></span></li></ol>
+        </aside>
+    </section>
+    <footer class="site-footer"><a class="wordmark" th:href="@{/}"><span class="wordmark-mark">l</span>learnly</a><span>Make time for what moves you.</span><a th:href="@{/courses}">Explore more classes ↗</a></footer>
+</main>
+</body>
+</html>

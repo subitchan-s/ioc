@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="topbar" th:fragment="header">
+    <a class="wordmark" th:href="@{/}" aria-label="Learnly home"><span class="wordmark-mark">l</span>learnly</a>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a th:href="@{/courses}">Explore</a>
+        <a th:href="@{/instructor}">Teach</a>
+    </nav>
+    <a class="profile-link" th:href="@{/}"><span class="avatar">AM</span><span>Alex Morgan</span></a>
+</header>
+</body>
+</html>
